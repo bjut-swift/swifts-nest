@@ -38,7 +38,7 @@ module.exports = {
   generateRobotsTxt: true,
   changefreq: false,
   priority: false,
-  exclude: ['/dev/*', '/trf/*', '/sandbox/*', '/design', '/404'],
+  exclude: ['/dev/*', '/trf/*', '/design', '/404'],
   robotsTxtOptions: {
     policies: [
       { userAgent: '*', allow: '/' },
