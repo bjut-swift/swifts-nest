@@ -65,15 +65,18 @@ export default function BlogCard({
               'mt-2 flex flex-wrap justify-end gap-x-2 gap-y-1 text-sm text-black dark:text-gray-100',
             )}
           >
-            {post.tags.split(',').map((tag) => (
-              <Tag
-                tabIndex={-1}
-                className='bg-opacity-80 dark:!bg-opacity-60'
-                key={tag}
-              >
-                {checkTagged?.(tag) ? <Accent>{tag}</Accent> : tag}
-              </Tag>
-            ))}
+            {post.tags
+              .split(',')
+              .map((tag) => tag.trim())
+              .map((tag) => (
+                <Tag
+                  tabIndex={-1}
+                  className='bg-opacity-80 dark:!bg-opacity-60'
+                  key={tag}
+                >
+                  {checkTagged?.(tag) ? <Accent>{tag}</Accent> : tag}
+                </Tag>
+              ))}
           </div>
         </div>
         <div className='p-4'>

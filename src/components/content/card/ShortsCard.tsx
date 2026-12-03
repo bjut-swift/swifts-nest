@@ -41,15 +41,18 @@ export default function ShortsCard({
           </h4>
 
           <div className='mt-2 flex flex-wrap gap-x-1 gap-y-1 text-sm text-black dark:text-gray-100'>
-            {short.tags.split(',').map((tag) => (
-              <Tag
-                tabIndex={-1}
-                className='bg-opacity-80 dark:!bg-opacity-60'
-                key={tag}
-              >
-                {checkTagged?.(tag) ? <Accent>{tag}</Accent> : tag}
-              </Tag>
-            ))}
+            {short.tags
+              .split(',')
+              .map((tag) => tag.trim())
+              .map((tag) => (
+                <Tag
+                  tabIndex={-1}
+                  className='bg-opacity-80 dark:!bg-opacity-60'
+                  key={tag}
+                >
+                  {checkTagged?.(tag) ? <Accent>{tag}</Accent> : tag}
+                </Tag>
+              ))}
           </div>
           <div className='mt-4 flex items-center justify-start gap-3 text-sm font-medium text-gray-600 dark:text-gray-300'>
             <div className='flex items-center gap-1'>

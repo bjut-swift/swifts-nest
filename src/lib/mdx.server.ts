@@ -121,8 +121,10 @@ export async function getRecommendations(currSlug: string) {
     .sort(() => Math.random() - 0.5);
 
   // Find with similar tags
+  const splitTags = (tags = '') => tags.split(',').map((tag) => tag.trim());
+  const currentTags = splitTags(currentFm?.tags);
   const _recommendations = otherFms.filter((op) =>
-    op.tags.split(',').some((p) => currentFm?.tags.split(',').includes(p)),
+    splitTags(op.tags).some((p) => currentTags.includes(p)),
   );
   const recommendations = sortByDate(_recommendations);
 
