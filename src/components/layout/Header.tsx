@@ -93,7 +93,7 @@ export default function Header({ large = false }: HeaderProps) {
           '-translate-y-16 focus:translate-y-0',
         )}
       >
-        <Accent>Skip to main content</Accent>
+        <Accent>跳转到正文</Accent>
       </a>
 
       {/* Gradient List */}
